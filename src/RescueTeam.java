@@ -68,7 +68,11 @@ public class RescueTeam {
     public int getCurrentWorkload() { return currentWorkload; }
     public void setCurrentWorkload(int workload) { this.currentWorkload = workload; }
     public List<RescueAssignment> getAssignments() { return assignments; }
-
+    public void setTeamMembers(List<String> teamMembers) { this.teamMembers = teamMembers; }
+    public void setSupportedCategories(Set<AnimalCategory> cats) { this.supportedCategories = cats; }
+    public void setRescueSkills(Set<String> skills) { this.rescueSkills = skills; }
+    public void setEquipment(Set<Equipment> equipment) { this.equipment = equipment; }
+    public void setMaxSimultaneousIncidents(int max) { this.maxSimultaneousIncidents = max; }
     @Override
     public String toString() {
         return teamId + " | members=" + teamMembers + " | animals=" + supportedCategories

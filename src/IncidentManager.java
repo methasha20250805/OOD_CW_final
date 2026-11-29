@@ -163,11 +163,14 @@ public class IncidentManager {
         if (existing == null) {
             throw new InvalidTeamDataException("Team not found: " + updated.getTeamId());
         }
-        updated.setCurrentWorkload(existing.getCurrentWorkload());   // keep the live workload
-        teams.remove(existing);
-        teams.add(updated);
+        existing.setTeamMembers(updated.getTeamMembers());
+        existing.setSupportedCategories(updated.getSupportedCategories());
+        existing.setRescueSkills(updated.getRescueSkills());
+        existing.setEquipment(updated.getEquipment());
+        existing.setStatus(updated.getStatus());
+        existing.setMaxSimultaneousIncidents(updated.getMaxSimultaneousIncidents());
         try {
-            fileManager.saveTeam(updated);
+            fileManager.saveTeam(existing);
         } catch (FileOperationException e) {
             System.out.println("File error: " + e.getMessage());
         }
@@ -233,19 +236,24 @@ public class IncidentManager {
         if (s != IncidentStatus.REPORTED && s != IncidentStatus.PENDING_ASSIGNMENT) {
             return;
         }
-        int score = priorityCalculator.calculatePriority(incident);
-        incident.setPriorityScore(score);
-        incident.setPriority(priorityCalculator.classifyPriority(score));
-
         List<RescueTeam> suitable = teamMatcher.findSuitableTeams(incident, teams);
         if (suitable.isEmpty()) {
-            incident.updateStatus(IncidentStatus.PENDING_ASSIGNMENT);
-            if (!pendingQueue.contains(incident)) {
-                pendingQueue.add(incident);
-            }
+            markAsPending(incident);
         } else {
             incident.updateStatus(IncidentStatus.REPORTED);
             pendingQueue.remove(incident);
+            saveChanges(incident);
+        }
+    }
+
+    public synchronized void markAsPending(RescueIncident incident) {
+        IncidentStatus s = incident.getStatus();
+        if (s != IncidentStatus.REPORTED && s != IncidentStatus.PENDING_ASSIGNMENT) {
+            return;
+        }
+        incident.updateStatus(IncidentStatus.PENDING_ASSIGNMENT);
+        if (!pendingQueue.contains(incident)) {
+            pendingQueue.add(incident);
         }
         saveChanges(incident);
     }

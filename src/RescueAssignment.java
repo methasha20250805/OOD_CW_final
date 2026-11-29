@@ -15,6 +15,14 @@ public class RescueAssignment {
         this.assignedAt = LocalDateTime.now();
     }
 
+    public RescueAssignment(String id, RescueIncident incident, RescueTeam team,
+                            LocalDateTime assignedAt, LocalDateTime completedAt) {
+        this.assignmentId = id;
+        this.incident = incident;
+        this.team = team;
+        this.assignedAt = assignedAt;
+        this.completedAt = completedAt;
+    }
     public void completeAssignment() {
         this.completedAt = LocalDateTime.now();
     }
