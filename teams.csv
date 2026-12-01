@@ -1,5 +1,5 @@
 teamId,members,categories,skills,equipment,status,maxIncidents,currentWorkload
 T001,Nimal;Kamal,BIRD,bird handling;first aid,animal carrier;net,AVAILABLE,2,0
 T002,Sunil;Amaya,BIRD;MAMMAL,first aid;climbing,animal carrier;ladder;climbing equipment,AVAILABLE,2,0
-T003,Ruwan;Dilini,REPTILE;MAMMAL;OTHER,first aid;snake handling,animal carrier;snake hook,ASSIGNED,1,1
+T003,Ruwan;Dilini,REPTILE;MAMMAL;OTHER,first aid;snake handling,animal carrier;snake hook,AVAILABLE,1,0
 T1001,Janaka;Devi;Mohammed,REPTILE;BIRD,,equipement to handle birds,AVAILABLE,3,0
