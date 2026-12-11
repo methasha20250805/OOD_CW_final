@@ -16,7 +16,7 @@ public class TeamMatcher {
                     suitable.add(team);
                 }
             } catch (TeamAssignmentException e) {
-                // team does not have the required equipment, so it is not suitable
+
             }
         }
         return rankTeams(incident, suitable);

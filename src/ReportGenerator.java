@@ -30,7 +30,7 @@ public class ReportGenerator {
                 pending.add(incident);
             }
         }
-        Collections.sort(pending);   // highest priority first
+        Collections.sort(pending);
         return new PendingReport(pending);
     }
 

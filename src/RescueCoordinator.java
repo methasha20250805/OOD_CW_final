@@ -19,7 +19,7 @@ public class RescueCoordinator {
         TeamMatcher matcher = new TeamMatcher();
         List<RescueTeam> suitable = matcher.findSuitableTeams(incident, incidentManager.getAllTeams());
         if (suitable.isEmpty()) {
-            incidentManager.markAsPending(incident);   // Mark as Pending extends Assign Rescue Teams
+            incidentManager.markAsPending(incident);
         }
         return suitable;
     }
@@ -34,7 +34,7 @@ public class RescueCoordinator {
             for (RescueAssignment a : incident.getAssignments()) {
                 if (a.getCompletedAt() == null) {
                     a.completeAssignment();
-                    a.getTeam().releaseIncident();   // team can take new work again
+                    a.getTeam().releaseIncident();
                 }
             }
         }

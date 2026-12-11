@@ -3,7 +3,7 @@ public class PriorityCalculator {
     public int calculatePriority(RescueIncident incident) {
         int score = 0;
 
-        // a) animal condition
+        //  animal condition
         switch (incident.getCondition()) {
             case INJURED:   score += 30; break;
             case TRAPPED:   score += 20; break;
@@ -11,15 +11,15 @@ public class PriorityCalculator {
             case DISPLACED: score += 10; break;
         }
 
-        // b) immediate danger
+        // immediate danger
         if (incident.isImmediateDanger()) {
             score += 30;
         }
 
-        // c) number of animals (4 points each, max 20)
+        // number of animals
         score += Math.min(incident.getNumberOfAnimals(), 5) * 4;
 
-        // d) location / environmental risk
+        // location / environmental risk
         score += getLocationRiskWeight(incident.getLocationRisk());
 
         return score;

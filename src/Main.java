@@ -115,7 +115,6 @@ public class Main {
         return true;
     }
 
-    // ---------------- MENU ACTIONS ----------------
 
     private static void reportIncident() {
         try {
@@ -162,7 +161,6 @@ public class Main {
             manager.reportIncident(incident);
             manager.processIncident(incident);
 
-            // CHANGED: the Reporter only sees the confirmation, not the team suggestions
             System.out.println("Incident reported. ID: " + incident.getIncidentId());
             System.out.println(incident.getIncidentDetails());
 
@@ -377,7 +375,6 @@ public class Main {
         }
     }
 
-    // ---------------- HELPERS ----------------
 
     private static RescueIncident askIncident() {
         System.out.print("Enter incident ID (e.g. INC-001): ");

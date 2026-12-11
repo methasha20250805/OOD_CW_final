@@ -101,7 +101,7 @@ public class RescueIncident implements Comparable<RescueIncident> {
                 int number = Integer.parseInt(id.substring(4));
                 counter.accumulateAndGet(number, Math::max);
             } catch (NumberFormatException e) {
-                // non-numeric ID, nothing to update
+
             }
         }
     }

@@ -12,7 +12,7 @@ public class IncidentProcessor {
         this.incidentManager = incidentManager;
     }
 
-    // a) process multiple incoming rescue reports at the same time
+    // process multiple incoming rescue reports at the same time
     public void processIncomingReports() {
         List<Callable<Void>> tasks = new ArrayList<>();
         for (RescueIncident incident : incidentManager.getAllIncidents()) {
@@ -30,7 +30,7 @@ public class IncidentProcessor {
         runAll(tasks);
     }
 
-    // b) calculate the priority of many incidents concurrently
+    // calculate the priority of many incidents concurrently
     public void calculatePrioritiesConcurrently() {
         PriorityCalculator calculator = new PriorityCalculator();
         List<Callable<Void>> tasks = new ArrayList<>();
@@ -47,7 +47,7 @@ public class IncidentProcessor {
         runAll(tasks);
     }
 
-    // c) search for suitable teams for many pending incidents concurrently
+    // search for suitable teams for many pending incidents concurrently
     public void matchPendingIncidentsConcurrently() {
         TeamMatcher matcher = new TeamMatcher();
         List<RescueTeam> teams = incidentManager.getAllTeams();
@@ -73,7 +73,7 @@ public class IncidentProcessor {
             return;
         }
         try {
-            executor.invokeAll(tasks);   // waits until every task has finished
+            executor.invokeAll(tasks);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             System.out.println("Processing was interrupted.");
